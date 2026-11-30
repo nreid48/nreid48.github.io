@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nic Reid, creative technologist and 3D artist</title>
+<meta name="description" content="Nic Reid: 3D and environment artist on Diablo IV, Heroes of the Storm and Battle Aces, now building games and tools with AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--ink:#f1eee8;--grey:#8d8a85;--line:#252525;--brass:#e0a85a;--f:'Helvetica Now Display','Inter Tight','Inter Display','Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f);overflow-x:clip}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+p{margin:0}h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.03em;line-height:.94}
+.wrap{max-width:1600px;margin:0 auto;padding:0 clamp(16px,2.6vw,40px)}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:30;mix-blend-mode:difference}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px;font-size:15px;font-weight:500}
+.nav .me{margin-right:auto;font-weight:700;letter-spacing:.01em}
+.nav a:hover{opacity:.7}
+.nav.solid{mix-blend-mode:normal;background:#0f0f0fe6;backdrop-filter:blur(10px)}
+/* hero montage */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.seg{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.seg.on{opacity:1}
+.seg video,.seg img{width:100%;height:100%;object-fit:cover}
+.seg.contain img{object-fit:contain;background:#0b0b0b}
+.seg.still.on img{animation:drift 4.6s linear both}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b 0%,#0000 45%),linear-gradient(180deg,#0008 0%,#0000 18%);pointer-events:none}
+.bars{position:absolute;z-index:3;top:76px;right:clamp(16px,2.6vw,40px);display:flex;gap:6px}
+.bars button{all:unset;cursor:pointer;width:30px;height:14px;display:grid;align-items:center}
+.bars button i{display:block;height:2px;background:#ffffff40;position:relative;overflow:hidden}
+.bars button i b{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.bars button.done i b{transform:scaleX(1)}
+.bars button.on i b{animation:fill var(--d,4s) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.now{position:absolute;z-index:3;top:98px;right:clamp(16px,2.6vw,40px);font-size:15px;text-align:right;margin:0}
+.now small{display:block;color:#ffffffaa;font-size:13px}
+.now a{border-bottom:1px solid #ffffff60}.now a:hover{border-color:#fff}
+.hcap{position:absolute;z-index:3;left:0;right:0;bottom:clamp(20px,4vh,40px)}
+.hcap h1{font-size:clamp(48px,9vw,150px)}
+.hcap h1 span{display:block}
+/* intro */
+.intro{padding-block:clamp(56px,8vw,110px) clamp(40px,5vw,70px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 60px;align-items:end}
+.intro p.big{font-size:clamp(24px,2.6vw,38px);line-height:1.2;font-weight:500;letter-spacing:-.015em}
+.go{display:flex;gap:10px;flex-wrap:wrap}
+.intro .go{justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid #ffffff35;font-weight:600;font-size:15px;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.b{background:var(--brass);border-color:var(--brass);color:#1a1307}.btn.b:hover{background:#ecb86e}
+/* tiles */
+.grp{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:16px;margin:0 0 16px}
+.grp h2{font-size:clamp(28px,3vw,44px)}
+.grp a{font-size:15px;color:var(--grey)}.grp a:hover{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-bottom:clamp(60px,8vw,110px)}
+.tile{display:block}
+.tile.wide{grid-column:span 2}
+.tile .m{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:#0b0b0b}
+.tile.wide .m{aspect-ratio:21/9}
+.tile .m>img,.tile .m>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .35s}
+.tile .m>video{opacity:0}
+.tile.play .m>video{opacity:1}
+.tile:hover .m>img{transform:scale(1.03)}
+.tile .cap{display:flex;justify-content:space-between;gap:16px;padding-top:12px}
+.tile .cap b{font-size:clamp(18px,1.5vw,22px);font-weight:600;letter-spacing:-.01em}
+.tile .cap span{color:var(--grey);font-size:15px;text-align:right}
+.tile:hover .cap b{color:var(--brass)}
+.phones{position:absolute;inset:0;padding:3% 0;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#3a1414 0%,#0b0b0b 60%)}
+.ptrack{display:flex;height:100%;width:max-content;animation:pmarq 48s linear infinite;animation-play-state:paused}
+.phones img{height:100%;width:auto;flex:0 0 auto;margin-right:18px;border-radius:6px;box-shadow:0 18px 40px #000a}
+.tile:hover .ptrack,.tile:focus-visible .ptrack{animation-play-state:running}
+@keyframes pmarq{to{transform:translateX(-50%)}}
+@media(hover:none){.ptrack{animation-play-state:running}}
+@media (prefers-reduced-motion:reduce){.ptrack{animation:none}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:30px 56px;border-top:1px solid var(--line);padding-block:24px 30px}
+.about .st{font-size:clamp(22px,2.2vw,32px);line-height:1.25;font-weight:500}
+.about .st+p{color:var(--grey);margin-top:16px;max-width:34em}
+.about h4{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--grey)}
+.about ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.about li span{color:var(--grey)}
+.about a{border-bottom:1px solid #ffffff40}.about a:hover{border-color:var(--brass)}
+.foot{border-top:1px solid var(--line);margin-top:60px;overflow:hidden}
+.foot .name{font-size:clamp(80px,19vw,330px);font-weight:500;letter-spacing:-.04em;line-height:.8;white-space:nowrap;padding-top:20px;margin-bottom:-.06em;color:#1b1b1b}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.ov.on{opacity:1;visibility:visible}
+.bar{position:sticky;top:0;z-index:4;background:#0f0f0fe6;backdrop-filter:blur(10px)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:64px;font-size:15px;font-weight:500}
+.bar .bk{margin-right:auto}.bar a:hover{color:var(--brass)}
+.bar .ct{color:var(--grey)}
+.wl{padding-block:40px 80px}
+.wl h1{font-size:clamp(56px,10vw,160px);margin-bottom:40px}
+.wl h2{font-size:clamp(22px,2vw,28px);margin:46px 0 10px}
+.noai{display:inline-block;margin-left:14px;font-size:14px;font-weight:400;letter-spacing:0;line-height:1.4;color:var(--grey);vertical-align:middle}
+@media(max-width:600px){.noai{display:block;margin:6px 0 0}}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 90px minmax(0,1.2fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:16px;align-items:baseline}
+.row.hd{color:var(--grey);font-size:13px;border-top:0;padding-bottom:6px}
+.row b{font-weight:600}
+a.row:hover b{color:var(--brass)}
+a.row span{color:#c9c5be}
+.prev{position:fixed;z-index:60;width:340px;aspect-ratio:16/10;border-radius:3px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(16px,-50%) scale(.96);transition:opacity .2s,transform .2s;background:#000}
+.prev.on{opacity:1;transform:translate(16px,-50%) scale(1)}
+.prev img{width:100%;height:100%;object-fit:cover}
+.ph{position:relative;height:80svh;min-height:420px;background:#000;overflow:hidden}
+.ph>img,.ph>video{width:100%;height:100%;object-fit:cover}
+.ph.contain>img{object-fit:contain;background:#0b0b0b}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d 0%,#0000 55%);pointer-events:none}
+.ph .t{position:absolute;z-index:2;left:0;right:0;bottom:clamp(20px,4vh,40px)}
+.ph h1{font-size:clamp(52px,9.5vw,160px)}
+.ph .sum{font-size:clamp(17px,1.5vw,21px);max-width:38em;margin-top:14px;color:#e6e2db}
+.ph .go{margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--grey);font-size:14px}.facts dd{margin:4px 0 0;font-weight:500}
+.pb{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:20px 64px;padding-block:52px;border-bottom:1px solid var(--line)}
+.pb h2{font-size:clamp(24px,2.4vw,34px)}
+.pb .tx p{color:#d6d2cb;font-size:17px;max-width:40em}
+.pb .tx p+p{margin-top:14px}
+.pb .tx ul{margin:0;padding-left:18px;color:#d6d2cb;font-size:17px;max-width:40em;display:grid;gap:8px}
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.split2 h3{font-size:15px;font-weight:600;color:var(--brass);margin-bottom:6px;letter-spacing:0;line-height:1.3}
+.split2 p{color:#d6d2cb}
+.sec{padding-top:44px}
+.sec>h3{font-size:clamp(22px,2vw,30px);margin-bottom:6px}
+.sec>p{color:var(--grey);max-width:44em;margin-bottom:16px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-block:14px 10px}
+.gal figure{margin:0}.gal .full{grid-column:span 2}
+.gal img,.gal video{width:100%;border-radius:3px;background:#000}
+.gal .tall img,.gal .tall video{max-height:86vh;width:auto;margin:0 auto}
+.gal figcaption{color:var(--grey);font-size:14px;margin-top:6px}
+.gal.phones4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-block:14px}
+.units figure{margin:0}.units img,.units video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;display:block;background:#1a1a1a}
+.units figcaption{font-size:13px;color:var(--grey);margin-top:4px}
+.nx{display:block;padding-block:40px 90px;border-top:1px solid var(--line);margin-top:40px}
+.nx small{color:var(--grey);font-size:15px}
+.nx h2{font-size:clamp(48px,8vw,130px);margin-top:8px;transition:color .2s}
+.nx:hover h2{color:var(--brass)}
+@media(max-width:900px){
+ .intro{grid-template-columns:minmax(0,1fr)}.intro .go{justify-content:flex-start}
+ .about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about>div:first-child{grid-column:span 2}
+ .pb{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 70px}.row .c3,.row .c5{display:none}
+ .units{grid-template-columns:repeat(3,minmax(0,1fr))}.gal.phones4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .prev{display:none}}
+@media(max-width:600px){
+ .tiles{grid-template-columns:minmax(0,1fr)}.tile.wide{grid-column:auto}.tile.wide .m{aspect-ratio:16/10}
+ .about{grid-template-columns:minmax(0,1fr)}.about>div:first-child{grid-column:auto}
+ .gal,.split2{grid-template-columns:minmax(0,1fr)}.gal .full{grid-column:auto}.gal.phones4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .units{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .now{top:88px}.bars{top:70px}.nav .wrap{gap:18px}
+ .ptrack{animation:pmarq 60s linear infinite}
+ .row{grid-template-columns:minmax(0,1fr) 60px}.row .c2{display:none}}
+@media(hover:none){.prev{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="me" href="#top">Nic Reid</a><a href="#work">Work</a><a href="#about">About</a></div></header>
+
+<main id="top">
+<section class="hero" aria-label="Montage of recent work">
+  <div class="segs"></div>
+  <div class="bars" role="group" aria-label="Montage clips"></div>
+  <p class="now" aria-live="polite"></p>
+  <div class="hcap"><div class="wrap"><h1><span>Creative technologist</span><span>and 3D artist</span></h1></div></div>
+</section>
+
+<div class="wrap">
+  <div class="intro"><p class="big">Fifteen years making game worlds at Blizzard, inXile and Uncapped. Now I build games, tools and pipelines with AI, and I direct the art.</p>
+    <div class="go"><a class="btn b" href="#p-elderbrook">See Elderbrook</a><a class="btn" href="#work">All work</a></div></div>
+
+  <div class="grp"><h2>AI work</h2><a href="#work">Full list</a></div>
+  <div class="tiles" data-g="ai"></div>
+
+  <div class="grp"><h2>3D work <small class="noai">Made by hand. No AI was used in these projects.</small></h2><a href="#work">Full list</a></div>
+  <div class="tiles" data-g="art"></div>
+
+  <section class="about" id="about">
+    <div><p class="st">I started as an environment artist and shipped Diablo IV, Heroes of the Storm and Battle Aces. Now I'm a senior 3D generalist at Blizzard, and I spend my own time building games and tools with AI.</p>
+      <p>Open to creative technologist, 3D generalist and environment roles. Remote, Los Angeles or Orange County.</p></div>
+    <div><h4>Studios</h4><ul><li>Blizzard Entertainment <span>2026–</span></li><li>Mighty Canvas <span>2025–26</span></li><li>Uncapped Games <span>2022–25</span></li><li>Blizzard Entertainment <span>2015–22</span></li><li>inXile Entertainment <span>2013–15</span></li></ul>
+      <h4 style="margin-top:22px">Also</h4><ul><li>Taught Unreal environment art at Gnomon, 2019</li></ul></div>
+    <div><h4>Shipped</h4><ul><li>Diablo IV</li><li>Heroes of the Storm</li><li>Diablo III: Reaper of Souls</li><li>Battle Aces</li><li>Wasteland 2</li><li>Torment: Tides of Numenera</li></ul>
+      <h4 style="margin-top:22px" id="contact">Contact</h4><ul><li><a href="https://www.linkedin.com/in/nicholas-reid-42655456">LinkedIn</a></li><li><a href="https://nicname48.artstation.com">ArtStation</a></li><li><a href="https://x.com/nicreid3d">X, @nicreid3d</a></li></ul></div>
+  </section>
+</div>
+<footer class="foot"><div class="wrap"><div class="name" aria-hidden="true">Nic Reid</div></div></footer>
+</main>
+
+<div class="ov" id="wk" role="dialog" aria-modal="true" aria-label="All work"><div class="bar"><div class="wrap"><a class="bk" href="#top">← Home</a><a href="#about">About</a></div></div><div class="wrap wl"></div></div>
+<div class="ov" id="pp" role="dialog" aria-modal="true" aria-label="Project"><div class="bar"><div class="wrap"><a class="bk" href="#work">← All work</a><span class="ct"></span><a href="#top">Close</a></div></div><div class="pin"></div></div>
+<div class="prev" aria-hidden="true"><img alt=""></div>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HOVER=matchMedia('(hover:hover)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const UNITS=["Advanced Destroyer","Shade","Assaultbot","Cyclone","Hornet","Beetle","Recall","Hunter","Blink Hunter","Advanced Mortar","Heavy Hunter","Blaster","Crusader","Recall Shocker","Gargantua","Swift Shocker","Locust","Thundergiant","Advanced Blink","Destroyer","KATBUS","Artillery","Blink","Bomber","Butterfly","Shocker","Mammoth","Recall Hunter","Behemoth","Guardian Shield","Scorpion"];
+
+/* Projects. Every claim here comes from Nic's ArtStation descriptions, his interview reference page, or what he has said. */
+const P={
+ elderbrook:{g:'ai',t:'Elderbrook',type:'Painted JRPG test',studio:'Personal',yr:'2026',role:'Creator, art director',wide:1,
+  tile:{i:'eb_mill',v:'eb_mill'},hero:{v:'eb_mill',poster:'eb_mill'},th:'eb_mill',
+  sum:'A painted, fixed-camera JRPG that runs in the browser, with a 3D hero walking inside each painting.',
+  links:[['Play the build','https://claude.ai/artifact/RR5evLFfiZbMX5QUdnFGtF']],
+  facts:[['Year','2026'],['Role','Creator, art director'],['Format','Browser game, three.js'],['Status','Playable prototype']],
+  ov:['A test in the style of classic prerendered-background games, with a hand-painted anime-film look. Each screen is one painting from one camera, and Sol, a 3D character, walks around inside it.','It plays as a small game: four painted screens, a first quest (The Spoiled Spring), talking characters with reacting portraits, a tavern cat you can pet, and music and ambience on every screen.','The trick that sells it: the painting writes depth, so painted things in front hide Sol, and a light map baked from the painting’s own sun and shade puts its dappled light on him.'],
+  made:'The direction, the light, the rules and the picks. Every screen keeps the same late-afternoon light, and I approve each character design before it becomes 3D. When the agents animated the mill by warping the finished painting, I replaced that with the layered method from my Hearthstone boards: nothing moves unless it’s its own object, and effects go on last.',
+  ai:'OpenAI image models paint the screens, with masked edits to repaint parts. World Labs Atlas estimates depth and a camera for each painting, and that camera becomes the game camera. Meshy builds the rigged 3D characters. Agents write the game code.',
+  secs:[{h:'The four screens',p:'Each screen is one painting with its moving parts layered on top, captured from the build at 1080p.',gal:[{v:'eb_mill',full:1},{v:'eb_square',full:1},{v:'eb_tavern',full:1},{v:'eb_shrine',full:1}]},
+   {h:'Characters',p:'Each character starts as a four-view concept turnaround sheet, then becomes a rigged 3D model, shown here in the game’s cel shader.',gal:[{i:'eb_concept_sol',full:1,c:'Sol'},{v:'eb_turn_sol',full:1},{i:'eb_concept_rowan',full:1,c:'Rowan'},{v:'eb_turn_rowan',full:1},{i:'eb_concept_garrick',full:1,c:'Garrick'},{v:'eb_turn_garrick',full:1},{i:'eb_concept_guard',full:1,c:'The town guard'},{v:'eb_turn_guard',full:1},{i:'eb_concept_warden',full:1,c:'The guild warden'}]},
+   {h:'In play',gal:[{i:'eb_dialogue',full:1}]}]},
+ ashgrid:{g:'ai',t:'Ashgrid',type:'Mobile game',studio:'Personal',yr:'2026',role:'Creator, art director',wide:1,
+  tile:{phones:['ag_warden','ag_parry','ag_keyart','ag_king','ag_gullet','ag_wake','ag_feeding']},hero:{v:'ag_trailer',poster:'ag_warden',contain:1},th:'ag_keyart',
+  sum:'A dark-fantasy, souls-like block roguelike for phones. Clear lines to strike; the enemy’s blows land on your board.',
+  links:[['Join the iPhone beta','https://testflight.apple.com/join/RHUrnsQM'],['Visit playashgrid.com','https://playashgrid.com/']],
+  facts:[['Year','2026'],['Role','Creator'],['Platform','iPhone, Android, web'],['Status','On TestFlight']],
+  ov:['Every placement is a dodge, a block or a parry. Bosses telegraph their attacks, perfect parries stagger them, and an ad-supported “wake again” loop replaces paywalls. The look is dark fantasy seen through a cursed phone app.','One developer and a team of agents. As of Nov 21: four weeks since the Unity repo started, about 70 pull requests (every merge mine), 730+ automated tests running in about four minutes on my Mac build machine, and two regions playable on TestFlight.'],
+  made:'The vision, the art direction, the cursed-app look, the game feel, and the call on every merge. I play every build and read its play log.',
+  ai:'Agents draft systems, write gameplay code and tech art, run the build pipeline, balance the game with a bot tuned to play like me, and generate assets. Enemy art comes from an image model, always pushed through the same dither filter so it reads as one game. Music and voice takes come from ElevenLabs; I audition and pick.',
+  secs:[{gal:[{v:'ag_trailer',poster:'ag_warden',ctl:1,full:1,tall:1}]},
+   {h:'In the game',p:'Captured from the web build at phone resolution.',gal:[{v:'ag_battle'},{v:'ag_shop',c:'Brother Gullet’s shop'},{v:'ag_keeper',c:'The Keeper'},{v:'ag_loadout',c:'The loadout screen'}],phones:1},
+   {h:'How it’s checked',p:'A pure C# simulation makes every run reproducible; a balance bot plays each change; I play the build and the agents read my play log.',gal:[]}]},
+ dungeon:{g:'ai',t:'Live Dungeon',type:'Real-time dungeon',studio:'Personal',yr:'2026',role:'Art director',
+  tile:{i:'ld_walk',v:'ld_walk'},hero:{v:'ld_walk'},th:'ld_walk',
+  sum:'A dark-fantasy dungeon in the browser, built and extended by a team of agents. I art directed every step.',
+  links:[['Play the build','https://claude.ai/artifact/6kxBPuVUcEo6QtA9WoQ5Zo']],
+  facts:[['Year','2026'],['Role','Art director'],['Format','Browser, three.js'],['Budget','Under 60 draws, 150k tris']],
+  ov:['Roles are written down: a planner owns the plan and reviews for look and performance, builders take one task each, checkers take screenshots and hold the phone budget. The repo’s docs are the shared memory, so any agent can pick up where another stopped.','The “dream loop” renders the room, has AI judges score it, and fixes only the gaps two judges agree on. Scores climbed from about 5.0 to 7.4 and then flattened. Past that, my notes (“too geometric”, “never stretch stones”, “a little wonk”) moved the stone further than the judges did.','The ground fog started from a reference video. An agent saw it was a moving sheet rather than a volume and built that; my notes turned it into soft lit puffs that part around Jonah and clear where his sword swings, for two draw calls.'],
+  made:'The tone, the look, every review note, and the art values: I set them by hand with in-browser sliders, and my settings became the default every agent builds on.',
+  ai:'Planning, building and checking: code, shaders, props, the fog, and the screenshots and budget checks. AI judges score renders until taste takes over.',
+  secs:[{h:'How it was built, in 86 seconds',gal:[{v:'ld_process',full:1,ctl:1}]},
+   {h:'In the build',gal:[{i:'ld_concept',c:'The chosen concept'},{v:'ld_before',c:'Before and after my notes'},{v:'ld_stones',c:'Stone passes'},{v:'ld_mask',c:'Edge-wear mask on the stone'},{v:'ld_fogslider',c:'Tuning the fog live'}]}]},
+ prophet:{g:'art',t:'Prophet',type:'Souls-like vertical slice',studio:'Personal',yr:'2017–21',role:'Everything',wide:1,
+  tile:{i:'prophet_arena',v:'pr_shatter'},hero:{v:'pr_boss',poster:'prophet_arena'},th:'prophet_arena',
+  sum:'A short souls-like I made as a pandemic project, from its robot-knight hero to the golem at the obelisk. It’s on Steam.',
+  links:[['Steam page','https://store.steampowered.com/app/1613210/Prophet_Prologue/'],['Trailer','https://www.youtube.com/watch?v=EcOLJ3bp7MI'],['Full playthrough','https://www.youtube.com/watch?v=93F4-HYv_V0']],
+  facts:[['Years','2017–21'],['Engine','Unity'],['Tools','Blender, ZBrush, Painter'],['Released','Steam, Prophet: Prologue']],
+  ov:['A short souls-like vertical slice. Building it taught me a lot about other disciplines and larger game-development concerns. It’s about half an hour long and a little buggy, and I’m still proud of it.','The world mixes asset packs with pieces I made; the lineup below shows some of mine. The hero, EU-99, and the first enemy, the Faithless Dreg, are my own characters.'],
+  secs:[{h:'Trailer',gal:[{v:'pr_trailer',full:1,ctl:1}]},
+   {h:'In the game',p:'Shots from the trailer, at 1080p.',gal:[{v:'pr_boss',full:1},{v:'pr_sea'},{v:'pr_shatter'},{v:'pr_golemhall'},{v:'pr_knight'},{v:'pr_obelisk'},{v:'pr_doorway'},{v:'pr_dreg'},{v:'pr_snow'},{v:'pr_snowfly'}]},
+   {h:'Playing it',p:'Straight gameplay with the HUD on, from a full playthrough video.',gal:[{v:'pg_golem',full:1},{v:'pg_pier'},{v:'pg_well'},{v:'pg_door'},{v:'pg_fight'},{v:'pg_obelisk'},{v:'pg_hall'}]},
+   {h:'From my ArtStation post',gal:[{v:'pr_as_fly'},{v:'pr_as_golem'},{v:'pr_as_well',c:'Well of souls VFX'},{v:'pr_as_cavern'},{v:'pr_as_death',c:'Enemy death VFX'},{v:'pr_as_crate',c:'Crate explosion with Unity physics'}]},
+   {h:'Characters and assets',gal:[{i:'eu99_pose',c:'Errant Unit 0099, the hero'},{i:'dreg_pose'},{i:'dreg_tpose',c:'Faithless Dreg, the first generic enemy'},{i:'prophet_zoo',c:'Some of the pieces I made'},{i:'prophet_arena',full:1},{i:'prophet_remnants',full:1}]}]},
+ umeshu:{g:'art',t:'Umeshu Lovers Bldg',type:'Environment, Unreal',studio:'Personal',yr:'2026',role:'Everything',
+  tile:{i:'umeshu_still',pos:'50% 35%',v:'umeshu'},hero:{v:'umeshu',contain:1},th:'umeshu_still',
+  sum:'A painterly street corner built almost entirely from tiling atlases and trim sheets.',
+  links:[['Original art by Sylvain Sarrailh','https://www.artstation.com/artwork/XJDKVL']],
+  facts:[['Year','2026'],['Engine','Unreal'],['Tools','Blender, Designer, Painter, SpeedTree'],['Time','About six months']],
+  ov:['Based on Sylvain Sarrailh’s painting “Umeshu Lovers 2025”. My goal was an atlas and trim workflow that felt painterly without giving up efficiency.','Nothing in the scene is uniquely baked. It runs on three tiling atlas textures and three trim sheets, plus one bark and one leaf sheet for the trees. Most of the variation comes from shader parameters and recoloring. It took about six months, so I missed on speed, but the scene stayed very optimized.'],
+  secs:[{gal:[{v:'umeshu',tall:1,full:1}]},
+   {h:'Breakdown',gal:[{i:'umeshu_trims',full:1,c:'Trim sheets, baked to a plane and textured'},{i:'umeshu_plaster',c:'Plaster, made in Substance Designer'},{i:'umeshu_brick',c:'Brick, made in Substance Designer'},{i:'umeshu_trimcall',full:1,tall:1,c:'Where each trim lands'}]}]},
+ ruins:{g:'art',t:'Hilltop Ruins',type:'Modular kit, Unreal 5',studio:'Personal',yr:'2025',role:'Everything',
+  tile:{i:'ruins_hero',v:'ruins_hero'},hero:{v:'ruins_hero',poster:'ruins_hero'},th:'ruins_hero',
+  sum:'A stylized ruins kit and foliage pass, built to get back into Unreal 5’s newer tools.',
+  facts:[['Year','2025'],['Engine','Unreal 5'],['Tools','Blender, Designer, Painter, ZBrush'],['Focus','Kit, materials, foliage']],
+  ov:['A small project to refamiliarize myself with Unreal 5’s newer tools and a stylized foliage workflow. The foliage and shader approach comes from Justin Wallace’s stylized Unreal course.','The scene runs on a modular stone kit, a blend material, a cloud-shadow light function and a layered landscape material.'],
+  secs:[{gal:[{v:'ruins_hero',full:1},{i:'ruins_kit',full:1,c:'The asset kits'}]},
+   {h:'Materials',gal:[{v:'ruins_mat_blend',c:'Blend material parameters'},{v:'ruins_mat_cloud',c:'Material light function for cloud shadows'},{v:'ruins_mat_land',full:1,c:'Terrain shader parameters'}]}]},
+ diablo:{g:'art',t:'Diablo IV',type:'Props, destruction, set dressing',studio:'Blizzard',yr:'2023',role:'Senior environment artist',
+  tile:{i:'eriman_game',v:'pyre_destroy'},hero:{i:'zar_1'},th:'eriman_game',
+  sum:'Eriman’s Pyre and its destruction, and the propping of Zarbinzet.',
+  facts:[['Studio','Blizzard'],['Role','Senior environment artist'],['Tools','Blender, Houdini, ZBrush, Painter'],['Shipped','Diablo IV, 2023']],
+  secs:[{h:'Eriman’s Pyre',p:'For the Eriman’s Pyre stronghold I made the 3D models, materials and destruction VFX for the pyre and for the Fiery Focuses you destroy to open each area. I learned Houdini’s destruction tools for it.',gal:[{i:'eriman_game',full:1},{v:'pyre_destroy',c:'Pyre destruction'},{i:'eriman_pyre',c:'Eriman’s Pyre'},{i:'eriman_focus',c:'Fiery Focus'}]},
+   {h:'Zarbinzet',p:'Mostly worldbuilding and prop placement: I propped all of the interiors and most of the exteriors after the environment team’s pass. I also authored a small relic prop kit and the alchemist and occultist signs and banners.',gal:[{i:'zar_1',full:1},{i:'zar_2',full:1},{i:'zar_3',full:1},{i:'zar_4',full:1},{i:'zar_5',full:1},{i:'zar_6',full:1},{i:'zar_kit',c:'Relic prop kit'},{i:'zar_sign1',c:'Occultist sign'},{i:'zar_sign2',c:'Alchemist sign'}]}]},
+ battleaces:{g:'art',t:'Battle Aces',type:'Units and HQs',studio:'Uncapped Games',yr:'2022–25',role:'Senior 3D artist II',
+  tile:{i:'hq_warplane',v:'hq_warplane'},hero:{i:'ba_hero'},th:'hq_warplane',
+  sum:'Units and faction headquarters for a fast RTS, modeled and textured as set pieces.',
+  facts:[['Years','2022–25'],['Studio','Uncapped Games'],['Role','Senior 3D artist II'],['Tools','Blender, ZBrush, Painter']],
+  ov:['Characters and large set-piece props. Concepts by David Harrington and Luke Mancini; animations by Kevin Spangler and Michael Cuevas, among others.'],
+  secs:[{h:'Headquarters',gal:[{v:'hq_warplane',full:1,c:'Warplane'},{v:'hq_iron',c:'Iron and Sons'},{v:'hq_union',c:'Heavy Union'},{v:'hq_fhc',c:'FHC'},{v:'hq_default',c:'Default HQ'},{v:'hq_default_up',c:'Default HQ, upgraded'}]},
+   {h:'Aces',gal:[{v:'aces',full:1,c:'Default Ace models'}]},
+   {h:'Units',units:1}]},
+ heroes:{g:'art',t:'Heroes of the Storm',type:'Battleground structures',studio:'Blizzard',yr:'2015–18',role:'Environment artist',
+  tile:{i:'hots_alterac',v:'hots_alterac'},hero:{v:'hots_alterac'},th:'hots_keeps',
+  sum:'Keeps, forts, towers and tiling kits across a dozen battlegrounds.',
+  facts:[['Years','2015–18'],['Studio','Blizzard'],['Role','Environment artist'],['Tools','3ds Max, ZBrush, 3DCoat']],
+  ov:['Structures and kits for many maps: keep reworks for Garden of Terror, Blackheart’s Bay and Cursed Hollow (originals by Steven Provost), the Horde fort for Alterac Pass, the Warhead Junction keep, and the tiling textures every Volskaya building was built from.'],
+  secs:[{gal:[{i:'hots_keeps',full:1,c:'Keep reworks'},{i:'hots_hordefort',c:'Horde fort, Alterac Pass'},{v:'hots_warhead',c:'Warhead Junction keep'},{i:'hots_vol_platform',c:'Volskaya starting platform'},{i:'hots_vol_ground1',c:'Volskaya tiling texture'},{i:'hots_hana_turret',c:'Hanamura turret'},{i:'hots_hana_brick',c:'Hanamura brick'},{i:'hots_fort_tower',c:'Fortified tower'},{i:'hots_shanty',c:'Shanty tower'},{i:'hots_hellgate',c:'Hell gate'},{i:'hots_manawell',c:'Heaven manawell'},{i:'hots_maus_big',c:'Large mausoleum'},{i:'hots_trees',c:'Spooky trees'},{i:'hots_waypoint',c:'Waypoint'},{i:'hots_coreshields',c:'Core shields'},{i:'hots_wd_banner',c:'Witch Doctor banner'},{i:'hots_archwall',c:'Heaven floating walls'}]}]}
+};
+const order=Object.keys(P);
+
+const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(RM)continue;if(v.dataset.auto==='1'||!HOVER){e.isIntersecting?v.play().catch(()=>{}):v.pause()}else if(!e.isIntersecting)v.pause()}},{threshold:.35});
+const navEl=document.querySelector('.nav'),heroEl=document.querySelector('.hero');addEventListener('scroll',()=>navEl.classList.toggle('solid',scrollY>heroEl.offsetHeight-70),{passive:true});
+const watch=r=>r.querySelectorAll('video').forEach(v=>io.observe(v));
+
+/* hero montage */
+const SEG=[{v:'ruins_hero',p:'ruins',c:'Hilltop Ruins, in Unreal 5'},{v:'eb_mill',p:'elderbrook',c:'Elderbrook, the mill'},{v:'pr_boss',p:'prophet',c:'Prophet, the boss hall'},{v:'hq_warplane',p:'battleaces',c:'Battle Aces, Warplane HQ'},{v:'eb_square',p:'elderbrook',c:'Elderbrook, the square'},{v:'pyre_destroy',p:'diablo',c:'Diablo IV, Eriman’s Pyre'},{v:'ld_walk',p:'dungeon',c:'Live Dungeon, the rest room'},{v:'pr_sea',p:'prophet',c:'Prophet, the pier'},{v:'umeshu',p:'umeshu',c:'Umeshu Lovers Bldg',contain:1}];
+const segs=document.querySelector('.segs'),bars=document.querySelector('.bars'),now=document.querySelector('.now');
+segs.innerHTML=SEG.map(s=>`<div class="seg ${s.i?'still':''} ${s.contain?'contain':''}">${s.v?`<video src="media/${s.v}.mp4" poster="media/${s.v}.jpg" muted playsinline preload="auto"></video>`:`<img src="img/${s.i}.jpg" alt="">`}</div>`).join('');
+bars.innerHTML=SEG.map(s=>`<button aria-label="Show ${esc(s.c)}"><i><b></b></i></button>`).join('');
+const SE=[...segs.children],BE=[...bars.children];let cur=-1,tmr;const DUR=4200;
+const show=i=>{clearTimeout(tmr);cur=(i+SEG.length)%SEG.length;const me=cur;let cv=null;SE.forEach((e,j)=>{e.classList.toggle('on',j===cur);const v=e.querySelector('video');if(v){if(j===cur&&!RM){cv=v;v.currentTime=0;v.play().catch(()=>{})}else v.pause()}});
+  BE.forEach((b,j)=>{b.classList.remove('on','done');if(j<cur)b.classList.add('done')});
+  const s=SEG[cur];now.innerHTML=`<small>Now showing</small><a href="#p-${s.p}">${esc(s.c)}</a>`;
+  const go=()=>{if(me!==cur)return;const d=cv&&isFinite(cv.duration)&&cv.duration>0?Math.max(2500,Math.min(7000,cv.duration*1000-120)):DUR;BE[cur].style.setProperty('--d',d+'ms');void BE[cur].offsetWidth;BE[cur].classList.add(RM?'done':'on');if(!RM)tmr=setTimeout(()=>show(cur+1),d)};
+  if(cv&&!isFinite(cv.duration)){cv.addEventListener('loadedmetadata',go,{once:true});tmr=setTimeout(go,2500)}else go()};
+document.documentElement.style.setProperty('--d',DUR+'ms');BE.forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(tmr);else if(!document.body.classList.contains('lock'))show(cur)});
+
+/* tiles */
+const tmedia=p=>{const t=p.tile;if(t.phones)return `<div class="phones"><div class="ptrack">${[...t.phones,...t.phones].map(n=>`<img src="img/${n}.jpg" alt="" loading="lazy">`).join('')}</div></div>`;
+ return `<img src="img/${t.i}.${t.i==='hs_panel'?'png':'jpg'}" alt="" loading="lazy" style="${t.fit?'object-fit:contain;background:#1a1a1a;padding:4%':''}${t.pos?';object-position:'+t.pos:''}">${t.v?`<video src="media/${t.v}.mp4" muted loop playsinline preload="none"></video>`:''}`};
+for(const box of document.querySelectorAll('.tiles')){const g=box.dataset.g;
+ box.innerHTML=order.filter(k=>P[k].g===g).map(k=>{const p=P[k];return `<a class="tile ${p.wide?'wide':''}" href="#p-${k}"><div class="m">${tmedia(p)}</div><div class="cap"><b>${esc(p.t)}</b><span>${esc(p.type)}, ${esc(p.yr)}</span></div></a>`}).join('')}
+for(const t of document.querySelectorAll('.tile')){const v=t.querySelector('.m>video');if(!v)continue;
+ if(HOVER){const on=()=>{if(RM)return;t.classList.add('play');v.play().catch(()=>{})},off=()=>{t.classList.remove('play');v.pause()};t.addEventListener('mouseenter',on);t.addEventListener('mouseleave',off);t.addEventListener('focus',on);t.addEventListener('blur',off)}
+ else{t.classList.add('play');v.preload='metadata';io.observe(v)}}
+
+/* work list */
+const wl=document.querySelector('.wl'),pv=document.querySelector('.prev'),pvi=pv.querySelector('img');
+const ext=n=>n==='hs_panel'?'png':'jpg';
+const rows=g=>`<div class="row hd"><span>Project</span><span class="c2">Type</span><span class="c3">Studio</span><span>Year</span><span class="c5">Role</span></div>`+order.filter(k=>P[k].g===g).map(k=>{const p=P[k];return `<a class="row" href="#p-${k}" data-th="${p.th}"><b>${esc(p.t)}</b><span class="c2">${esc(p.type)}</span><span class="c3">${esc(p.studio)}</span><span>${esc(p.yr)}</span><span class="c5">${esc(p.role)}</span></a>`}).join('');
+wl.innerHTML=`<h1>All work</h1><h2>AI work</h2>${rows('ai')}<h2>3D work <small class="noai">Made by hand. No AI was used in these projects.</small></h2>${rows('art')}`;
+for(const r of wl.querySelectorAll('a.row')){r.addEventListener('mouseenter',()=>{pvi.src='img/'+r.dataset.th+'.'+ext(r.dataset.th);pv.classList.add('on')});r.addEventListener('mouseleave',()=>pv.classList.remove('on'));r.addEventListener('mousemove',e=>{pv.style.left=e.clientX+'px';pv.style.top=e.clientY+'px'})}
+
+/* project pages */
+const gm=g=>g.v?`<video src="media/${g.v}.mp4" poster="${g.poster?'img/'+g.poster:'media/'+g.v}.jpg" muted loop playsinline preload="none" data-auto="1" ${g.ctl?'controls':''}></video>`:`<img src="img/${g.i}.${ext(g.i)}" alt="${esc(g.c||'')}" loading="lazy" ${g.small?'style="width:auto;max-width:100%"':''}>`;
+const unitsHTML=()=>`<div class="units">${UNITS.map(u=>`<figure><video src="media/units/${u.toLowerCase().replace(/ /g,'_')}.mp4" poster="media/units/${u.toLowerCase().replace(/ /g,'_')}.jpg" muted loop playsinline preload="none" data-auto="1" aria-label="${esc(u)} turntable"></video><figcaption>${esc(u)}</figcaption></figure>`).join('')}</div>`;
+const wk=document.getElementById('wk'),pp=document.getElementById('pp'),pin=pp.querySelector('.pin');
+const open=k=>{const p=P[k];const i=order.indexOf(k),nx=order[(i+1)%order.length];
+ pp.querySelector('.ct').textContent=`${p.g==='ai'?'AI work':'3D work'}, ${i+1} of ${order.length}`;
+ const h=p.hero;const hero=h?(h.v?`<video src="media/${h.v}.mp4" poster="${h.poster?'img/'+h.poster+'.jpg':'media/'+h.v+'.jpg'}" muted loop playsinline preload="auto" data-auto="1" ${h.contain?'style="object-fit:contain;background:#0b0b0b"':''}></video>`:`<img src="img/${h.i}.jpg" alt="">`):`<img src="img/hs_panel.png" alt="" style="object-fit:contain;background:#151515;padding:6%">`;
+ const links=p.links?`<div class="go">${p.links.map((l,j)=>`<a class="btn ${j?'':'b'}" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div>`:'';
+ pin.innerHTML=`<div class="ph ${h&&h.contain&&h.i?'contain':''}">${hero}<div class="t"><div class="wrap"><h1>${esc(p.t)}</h1><p class="sum">${esc(p.sum)}</p>${links}</div></div></div>
+ <div class="wrap"><dl class="facts">${p.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
+ ${p.ov?`<div class="pb"><h2>Overview</h2><div class="tx">${p.ov.map(o=>`<p>${esc(o)}</p>`).join('')}</div></div>`:''}
+ ${p.g==='art'?`<p class="noai" style="display:block;margin:18px 0 0">Made by hand. No AI was used in this project.${p.credit?' '+esc(p.credit):''}</p>`:''}
+ ${p.made?`<div class="pb"><h2>Who did what</h2><div class="split2"><div><h3>What I did</h3><p>${esc(p.made)}</p></div><div><h3>What the AI did</h3><p>${esc(p.ai)}</p></div></div></div>`:''}
+ ${p.secs.map(s=>`<div class="sec">${s.h?`<h3>${esc(s.h)}</h3>`:''}${s.p?`<p>${esc(s.p)}</p>`:''}${s.units?unitsHTML():`<div class="gal ${s.phones&&s.gal.length>1?'phones4':''}">${s.gal.map(g=>`<figure class="${g.full?'full':''} ${g.tall?'tall':''}">${gm(g)}${g.c?`<figcaption>${esc(g.c)}</figcaption>`:''}</figure>`).join('')}</div>`}</div>`).join('')}
+ <a class="nx" href="#p-${nx}"><small>Next project</small><h2>${esc(P[nx].t)}</h2></a></div>`;
+ pp.classList.add('on');pp.scrollTop=0;watch(pin)};
+let wasOv=false;
+const route=()=>{const h=location.hash.slice(1);pv.classList.remove('on');
+ const inP=h.startsWith('p-')&&P[h.slice(2)],inW=h==='work';
+ if(inP)open(h.slice(2));else{pp.classList.remove('on');pin.querySelectorAll('video').forEach(v=>v.pause())}
+ wk.classList.toggle('on',inW&&!inP);if(inW)wk.scrollTop=0;
+ document.body.classList.toggle('lock',!!(inP||inW));
+ SE.forEach(e=>{const v=e.querySelector('video');if(v&&(inP||inW))v.pause()});
+ if(inP||inW)clearTimeout(tmr);else if(wasOv)show(cur);wasOv=!!(inP||inW)};
+addEventListener('hashchange',route);route();
+addEventListener('keydown',e=>{const h=location.hash;if(!h.startsWith('#p-'))return;const k=h.slice(3),i=order.indexOf(k);if(e.key==='Escape')location.hash='work';if(e.key==='ArrowRight')location.hash='p-'+order[(i+1)%order.length];if(e.key==='ArrowLeft')location.hash='p-'+order[(i-1+order.length)%order.length]});
+}
+</script>
+</body>
+</html>
